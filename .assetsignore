@@ -1,0 +1,10 @@
+# Files that should never be uploaded as public static assets.
+.git
+.gitattributes
+.gitignore
+.assetsignore
+.wrangler
+.tmpout
+node_modules
+README.md
+wrangler.jsonc

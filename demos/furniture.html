@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordhaus Living — Considered Furniture for Slow Homes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe7; --paper-2:#ebe3d6; --ink:#211f1c; --muted:#6e685e;
+  --wood:#a9552f; --wood-soft:#c98a63; --olive:#5c6650; --line:rgba(33,31,28,.13);
+  --serif:'DM Serif Display',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.012em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+.pbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 20px;background:#1b1916;color:#ece4d6;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.pbar a{display:inline-flex;gap:7px;align-items:center;opacity:.85}
+.pbar a:hover{opacity:1;color:var(--wood-soft)}
+.pbar strong{color:var(--wood-soft);font-weight:500}
+
+.nav{position:sticky;top:33px;z-index:50;background:rgba(244,239,231,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:82px;gap:22px}
+.brand{font-family:var(--serif);font-size:1.5rem;line-height:1}
+.brand span{display:block;font-family:var(--sans);font-size:.53rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav nav{display:flex;gap:30px}
+.nav nav a{font-size:.82rem;letter-spacing:.06em;color:var(--muted);position:relative;padding-bottom:4px}
+.nav nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--wood);transition:.3s}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a:hover::after{width:100%}
+.nav-tools{display:flex;align-items:center;gap:14px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;transition:.25s;font-size:.95rem}
+.icon-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cart-count{position:relative}
+.cart-count em{position:absolute;top:-4px;right:-4px;background:var(--wood);color:#fff;font-style:normal;font-size:.6rem;
+  width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;font-family:var(--sans);
+  font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);cursor:pointer;transition:.3s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.soft{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.soft:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:none;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.burger i{width:18px;height:1px;background:var(--ink);display:block}
+
+.hero{padding:70px 0 90px}
+.hero-top{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:52px}
+.eyebrow{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--wood);margin-bottom:18px;display:inline-block}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.5rem)}
+.hero h1 em{font-style:italic;color:var(--olive)}
+.hero p{color:var(--muted);max-width:420px;margin-bottom:26px;justify-self:end}
+.hero p strong{color:var(--ink);font-weight:500}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-self:end}
+
+.hero-grid{display:grid;grid-template-columns:1.35fr .8fr .95fr;grid-template-rows:220px 220px;gap:16px}
+.tilebox{position:relative;overflow:hidden;display:grid;place-items:center;font-size:2.6rem;transition:.5s}
+.tilebox:nth-child(1){grid-row:1/3;background:linear-gradient(160deg,#d8c8b2,#b99e82)}
+.tilebox:nth-child(2){background:linear-gradient(160deg,#c9a98c,#a9552f)}
+.tilebox:nth-child(3){background:linear-gradient(160deg,#9aa394,#5c6650)}
+.tilebox:nth-child(4){grid-column:2/4;background:linear-gradient(160deg,#e0d6c5,#c2b39c)}
+.tilebox span.label{position:absolute;bottom:14px;left:16px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(33,31,28,.72)}
+.tilebox:hover{transform:scale(1.015)}
+
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-2)}
+.strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip-item{padding:28px 22px;text-align:center;border-right:1px solid var(--line);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.strip-item:last-child{border-right:0}
+.strip-item b{display:block;font-family:var(--serif);font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:2px}
+
+section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.9rem,4vw,3rem)}
+.sec-head p{color:var(--muted);max-width:400px;font-size:.94rem}
+.link-arrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:.25s}
+.link-arrow:hover{color:var(--wood);border-color:var(--wood)}
+
+.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.collection{position:relative;aspect-ratio:3/3.6;overflow:hidden;display:flex;align-items:flex-end;padding:28px;color:#fff;transition:.4s}
+.collection::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,16,.72),transparent 62%);transition:.4s}
+.collection:hover::after{background:linear-gradient(to top,rgba(20,18,16,.85),rgba(20,18,16,.1))}
+.collection .inner{position:relative;z-index:1}
+.collection h3{font-size:1.7rem;margin-bottom:4px}
+.collection span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.c1{background:linear-gradient(150deg,#b99e82,#8d6c4f)}
+.c2{background:linear-gradient(150deg,#7d8574,#4a5342)}
+.c3{background:linear-gradient(150deg,#c98a63,#8e4425)}
+
+.products{background:var(--paper-2)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{background:var(--paper);border:1px solid var(--line);transition:.35s;position:relative}
+.product:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(33,31,28,.1)}
+.prod-img{aspect-ratio:1/1.05;display:grid;place-items:center;font-size:2.8rem;background:#e6ddcf;position:relative}
+.prod-img .badge{position:absolute;top:12px;left:12px;background:var(--wood);color:#fff;font-size:.58rem;letter-spacing:.16em;
+  text-transform:uppercase;padding:4px 9px;font-weight:500}
+.prod-info{padding:16px 16px 20px}
+.prod-info h4{font-size:1.06rem;margin-bottom:2px}
+.prod-info small{font-size:.72rem;color:var(--muted);display:block;margin-bottom:9px}
+.prod-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod-row b{font-family:var(--serif);font-size:1.05rem;font-weight:400}
+.add{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:7px 11px;background:none;cursor:pointer;transition:.25s}
+.add:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.why-item{border-top:1px solid var(--line);padding-top:24px}
+.why-item .num{font-family:var(--serif);font-size:1.1rem;color:var(--wood);display:block;margin-bottom:10px}
+.why-item h3{font-size:1.35rem;margin-bottom:10px}
+.why-item p{font-size:.9rem;color:var(--muted)}
+
+.quote{padding:110px 0;background:var(--olive);color:#f0ebdf;text-align:center}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.45;max-width:820px;margin:0 auto 24px}
+.quote cite{font-style:normal;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+
+.news{background:var(--paper-2);border-top:1px solid var(--line)}
+.news-in{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.news h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:12px}
+.news p{color:var(--muted);font-size:.94rem;max-width:400px}
+.news-form{display:flex;gap:0;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.news-form input{flex:1;border:0;background:none;outline:none;font-family:var(--sans);font-size:.95rem;padding:8px 0;color:var(--ink)}
+.news-form button{background:none;border:0;cursor:pointer;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-family:var(--sans)}
+.news-note{font-size:.72rem;color:var(--muted);margin-top:12px;display:block}
+
+.foot{background:#1b1916;color:#cfc6b8;padding:70px 0 28px;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:46px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot h4{font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:#8d8579;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a:hover{color:var(--wood-soft)}
+.foot-brand p{color:#8d8579;max-width:290px;margin-top:14px;font-size:.85rem}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;color:#7a7266;font-size:.75rem}
+
+@media(max-width:980px){
+  .hero-top{grid-template-columns:1fr;gap:24px}
+  .hero p,.hero-actions{justify-self:start}
+  .hero-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .tilebox:nth-child(1){grid-row:auto;aspect-ratio:1/1.2}
+  .tilebox:nth-child(4){grid-column:auto;aspect-ratio:1/1.2}
+  .tilebox{aspect-ratio:1/1.2}
+  .products .prod-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:13px 32px}
+  .burger{display:flex}
+  .collections,.why,.news-in{grid-template-columns:1fr}
+  .strip-in{grid-template-columns:1fr 1fr}
+  .strip-item:nth-child(2){border-right:0}
+  .wrap{padding:0 22px}
+  section{padding:70px 0}
+  .prod-grid{grid-template-columns:1fr !important}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar">
+  <a href="../portfolio.html" target="_top">← Back to PixelCraft Studio</a>
+  <span>Live demo · <strong>Nordhaus Living</strong></span>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">Nordhaus<span>Living</span></a>
+    <nav id="menu">
+      <a href="#collections">Collections</a>
+      <a href="#pieces">Pieces</a>
+      <a href="#why">Craft</a>
+      <a href="#news">Journal</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn cart-count" aria-label="Cart">🛍<em id="cartNum">0</em></button>
+      <a href="#pieces" class="btn soft">Shop Now</a>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="eyebrow">Est. 2011 · Copenhagen</span>
+        <h1>Furniture for <em>slow</em> living</h1>
+      </div>
+      <div>
+        <p>Solid oak, honest joinery, and pieces built to be repaired — not replaced. <strong>Made in small batches</strong> for homes that are lived in.</p>
+        <div class="hero-actions">
+          <a href="#collections" class="btn">Explore Collections</a>
+          <a href="#why" class="btn soft">Our Craft</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="tilebox">🛋<span class="label">The Lounge Series</span></div>
+      <div class="tilebox">🪑<span class="label">Oak Chairs</span></div>
+      <div class="tilebox">🕯<span class="label">Objects</span></div>
+      <div class="tilebox">🌿<span class="label">New · Spring Collection</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <div class="strip-item"><b>FSC Oak</b>Sustainably sourced</div>
+    <div class="strip-item"><b>10 Years</b>Structural warranty</div>
+    <div class="strip-item"><b>Free</b>Delivery over $800</div>
+    <div class="strip-item"><b>30 Days</b>Home trial</div>
+  </div>
+</div>
+
+<section id="collections">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Collections</span>
+        <h2>Rooms, considered</h2>
+      </div>
+      <a href="#pieces" class="link-arrow">View all pieces</a>
+    </div>
+    <div class="collections">
+      <a href="#pieces" class="collection c1"><div class="inner"><h3>The Lounge</h3><span>Low, deep, generous</span></div></a>
+      <a href="#pieces" class="collection c2"><div class="inner"><h3>The Dining Room</h3><span>Tables built for long meals</span></div></a>
+      <a href="#pieces" class="collection c3"><div class="inner"><h3>The Study</h3><span>Quiet corners, warm wood</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="pieces">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Featured Pieces</span>
+        <h2>Made to last decades</h2>
+      </div>
+      <p>Every piece is finished by hand in our Copenhagen workshop. Small variations are part of the material, not a defect.</p>
+    </div>
+    <div class="prod-grid">
+      <article class="product">
+        <div class="prod-img">🛋<span class="badge">Bestseller</span></div>
+        <div class="prod-info">
+          <h4>Halden Sofa</h4><small>Bouclé · Oak frame</small>
+          <div class="prod-row"><b>$2,480</b><button class="add" data-add>Add</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="prod-img">🪑</div>
+        <div class="prod-info">
+          <h4>Fjord Chair</h4><small>Smoked oak · Linen</small>
+          <div class="prod-row"><b>$640</b><button class="add" data-add>Add</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="prod-img">🛏<span class="badge">New</span></div>
+        <div class="prod-info">
+          <h4>Lys Bed Frame</h4><small>White oak · Queen</small>
+          <div class="prod-row"><b>$1,890</b><button class="add" data-add>Add</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="prod-img">🕯</div>
+        <div class="prod-info">
+          <h4>Ved Side Table</h4><small>Walnut · Hand oiled</small>
+          <div class="prod-row"><b>$420</b><button class="add" data-add>Add</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Our Craft</span>
+        <h2>Why Nordhaus</h2>
+      </div>
+    </div>
+    <div class="why">
+      <div class="why-item"><span class="num">01</span><h3>Material first</h3><p>We choose the timber before we draw the piece. Grain, tone, and how a wood ages decide the design.</p></div>
+      <div class="why-item"><span class="num">02</span><h3>Repairable by design</h3><p>Joints are mechanical, cushions are replaceable, and we keep spare parts for every piece we've ever made.</p></div>
+      <div class="why-item"><span class="num">03</span><h3>Small batch only</h3><p>We produce in runs of forty. That's how we keep quality high and waste close to zero.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“Three years in, the sofa has softened exactly the way good furniture should. It feels like it belongs to the house now.”</blockquote>
+    <cite>Maja Lindqvist · Aarhus</cite>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap news-in">
+    <div>
+      <span class="eyebrow">The Journal</span>
+      <h2>Notes on slower homes</h2>
+      <p>One considered email a month — material stories, workshop updates, and early access to new releases.</p>
+    </div>
+    <div>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <span class="news-note" id="newsNote">No noise. Unsubscribe anytime.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#f0ebdf">Nordhaus<span style="color:#8d8579">Living</span></div>
+        <p>Furniture for slow living. Designed and made in Copenhagen since 2011.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#">Sofas</a></li><li><a href="#">Chairs</a></li><li><a href="#">Tables</a></li><li><a href="#">Objects</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Materials</a></li><li><a href="#">Showroom</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Care Guide</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Nordhaus Living ApS. All rights reserved.</span>
+      <span>Designed &amp; built by <a href="../index.html" target="_top" style="color:var(--wood-soft)">PixelCraft Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.addEventListener('click', function(e){ if(e.target.tagName === 'A') menu.classList.remove('open'); });
+
+  var count = 0;
+  var cartNum = document.getElementById('cartNum');
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      count++;
+      cartNum.textContent = count;
+      btn.textContent = 'Added';
+      setTimeout(function(){ btn.textContent = 'Add'; }, 1100);
+    });
+  });
+
+  document.getElementById('newsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    this.reset();
+    document.getElementById('newsNote').textContent = 'Thank you — welcome to the journal.';
+  });
+</script>
+</body>
+</html>

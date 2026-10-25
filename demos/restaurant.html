@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron &amp; Smoke — Modern Levantine Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f8f3e9; --cream-2:#efe7d7; --ink:#182420; --ink-soft:#4d5a52;
+  --green:#14251f; --green-2:#1f3a30; --gold:#b98d3e; --line:rgba(24,36,32,.14);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+
+/* preview bar */
+.pbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 20px;background:#0b0f0d;color:#e8e4da;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.pbar a{display:inline-flex;align-items:center;gap:7px;color:#e8e4da;opacity:.85}
+.pbar a:hover{opacity:1;color:var(--gold)}
+.pbar strong{font-weight:500;color:var(--gold)}
+
+/* nav */
+.nav{position:sticky;top:33px;z-index:50;background:rgba(248,243,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.brand{font-family:var(--serif);font-size:1.6rem;letter-spacing:.02em}
+.brand span{display:block;font-family:var(--sans);font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:var(--ink-soft);margin-top:-2px}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:4px;border-bottom:1px solid transparent;transition:.25s}
+.nav ul a:hover{color:var(--ink);border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;font-size:.78rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--green);background:var(--green);color:var(--cream);
+  transition:.3s;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:transparent;color:var(--green)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.ghost:hover{background:var(--green);color:var(--cream)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:none;flex-direction:column;gap:5px;align-items:center;justify-content:center;cursor:pointer}
+.burger i{display:block;width:20px;height:1px;background:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:96px 0 110px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(2.9rem,6vw,4.6rem);margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--green-2)}
+.hero p{font-size:1.02rem;color:var(--ink-soft);max-width:430px;margin-bottom:34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hero-facts{display:flex;gap:38px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-facts div strong{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:500}
+.hero-facts div span{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.hero-art{position:relative;aspect-ratio:4/4.6;border-radius:240px 240px 18px 18px;overflow:hidden;
+  background:radial-gradient(circle at 35% 25%,#3c5b4a,#14251f 62%);display:grid;place-items:center}
+.hero-art::before{content:'';position:absolute;inset:22px;border:1px solid rgba(233,222,199,.25);border-radius:230px 230px 12px 12px}
+.hero-art .dish{font-size:7rem;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
+.hero-art .tag{position:absolute;bottom:24px;left:24px;right:24px;text-align:center;color:#e9dec7;font-family:var(--serif);font-style:italic;font-size:1.05rem}
+
+/* section heading */
+.sec{padding:100px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:52px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4vw,3.1rem)}
+.sec-head p{color:var(--ink-soft);max-width:420px;font-size:.95rem}
+
+/* menu */
+.menu{background:var(--cream-2)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.course{background:var(--cream);border:1px solid var(--line);padding:34px 30px}
+.course h3{font-size:1.5rem;margin-bottom:6px}
+.course .sub{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:block}
+.dish{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px dashed var(--line)}
+.dish:last-child{border-bottom:0;padding-bottom:0}
+.dish b{font-family:var(--serif);font-weight:600;font-size:1.12rem;display:block}
+.dish i{font-style:normal;font-size:.8rem;color:var(--ink-soft)}
+.dish span{font-family:var(--serif);font-size:1.05rem;color:var(--green-2);white-space:nowrap}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story-art{aspect-ratio:1/1.05;background:linear-gradient(150deg,#1f3a30,#14251f);position:relative;overflow:hidden;display:grid;place-items:center}
+.story-art::after{content:'❦';font-size:6rem;color:rgba(185,141,62,.55)}
+.story-art::before{content:'';position:absolute;inset:18px;border:1px solid rgba(233,222,199,.2)}
+.story-text h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:22px}
+.story-text p{color:var(--ink-soft);margin-bottom:18px}
+.signature{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--green-2);margin-top:26px}
+.signature small{display:block;font-family:var(--sans);font-style:normal;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{aspect-ratio:1/1.15;background:var(--green-2);display:grid;place-items:center;font-size:2.4rem;position:relative;overflow:hidden;transition:.4s}
+.tile:nth-child(2){background:#2c4a3c}
+.tile:nth-child(3){background:#20362c}
+.tile:nth-child(4){background:#182a24}
+.tile:hover{transform:scale(1.03)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.28),transparent 60%)}
+
+/* reservation */
+.reserve{background:var(--green);color:#efe7d7}
+.reserve-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
+.reserve h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:18px;color:#f4ecdc}
+.reserve p{color:rgba(239,231,215,.7);max-width:420px}
+.reserve-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,231,215,.6)}
+.field input,.field select{background:transparent;border:0;border-bottom:1px solid rgba(239,231,215,.3);color:#f4ecdc;
+  padding:11px 2px;font-family:var(--sans);font-size:.95rem;outline:none;transition:.25s}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.field select option{background:var(--green);color:#f4ecdc}
+.reserve-form .btn{grid-column:1/-1;margin-top:12px;background:var(--gold);border-color:var(--gold);color:#14251f}
+.reserve-form .btn:hover{background:transparent;color:var(--gold)}
+.form-msg{grid-column:1/-1;font-size:.85rem;color:var(--gold);display:none}
+.form-msg.show{display:block}
+
+/* footer */
+.foot{background:#0e1a15;color:#cfc8b8;padding:70px 0 30px;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot h4{font-family:var(--sans);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#8f9a90;margin-bottom:18px;font-weight:500}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot a{color:#cfc8b8;transition:.2s}
+.foot a:hover{color:var(--gold)}
+.foot-brand p{color:#8f9a90;max-width:280px;margin-top:14px;font-size:.86rem}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;color:#7d8a81;font-size:.76rem}
+
+@media(max-width:940px){
+  .hero-grid,.story-grid,.reserve-grid{grid-template-columns:1fr;gap:44px}
+  .hero-art{max-width:420px}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav ul{display:none;position:absolute;top:80px;left:0;right:0;background:var(--cream);flex-direction:column;gap:0;padding:10px 0;border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .nav ul li{padding:0 32px}
+  .nav ul a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .burger{display:flex}
+  .menu-grid{grid-template-columns:1fr}
+  .hero-facts{gap:24px}
+  .wrap{padding:0 22px}
+  .sec{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar">
+  <a href="../portfolio.html" target="_top">← Back to PixelCraft Studio</a>
+  <span>Live demo · <strong>Saffron &amp; Smoke</strong></span>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">Saffron &amp; Smoke<span>Levantine Kitchen</span></a>
+    <ul id="menu">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reserve">Reservations</a></li>
+    </ul>
+    <a href="#reserve" class="btn">Book a Table</a>
+    <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Est. 2014 · Beirut</span>
+      <h1>Fire, spice &amp; the <em>art of gathering</em></h1>
+      <p>A modern Levantine kitchen where slow-cooked tradition meets a contemporary table. Charcoal, saffron, and stories shared over many small plates.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn">Reserve a Table</a>
+        <a href="#menu" class="btn ghost">View the Menu</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>11</strong><span>Years Open</span></div>
+        <div><strong>4.9</strong><span>Guest Rating</span></div>
+        <div><strong>28</strong><span>Seasonal Dishes</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="dish">🍲</span>
+      <span class="tag">Tonight's table is set for you</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">The Table</span>
+        <h2>A menu built to share</h2>
+      </div>
+      <p>Seasonal produce from local farms, charcoal fire, and recipes carried through three generations.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="course">
+        <h3>Mezze</h3><span class="sub">To Begin</span>
+        <div class="dish"><div><b>Hummus &amp; Lamb</b><i>pine nuts, olive oil, warm pita</i></div><span>$14</span></div>
+        <div class="dish"><div><b>Muhammara</b><i>roasted pepper, walnut, pomegranate</i></div><span>$11</span></div>
+        <div class="dish"><div><b>Grilled Halloumi</b><i>fig jam, za'atar, mint</i></div><span>$13</span></div>
+        <div class="dish"><div><b>Fattoush</b><i>sumac, crispy bread, garden herbs</i></div><span>$12</span></div>
+      </div>
+      <div class="course">
+        <h3>From the Fire</h3><span class="sub">Mains</span>
+        <div class="dish"><div><b>Saffron Chicken</b><i>charcoal grill, garlic labneh</i></div><span>$28</span></div>
+        <div class="dish"><div><b>Lamb Shoulder</b><i>7-hour braise, freekeh, almonds</i></div><span>$36</span></div>
+        <div class="dish"><div><b>Sea Bass</b><i>tahini, preserved lemon, dill</i></div><span>$32</span></div>
+        <div class="dish"><div><b>Aubergine Fatteh</b><i>yoghurt, chickpea, burnt butter</i></div><span>$22</span></div>
+      </div>
+      <div class="course">
+        <h3>Sweet</h3><span class="sub">To Finish</span>
+        <div class="dish"><div><b>Knafeh</b><i>warm cheese, orange blossom, pistachio</i></div><span>$12</span></div>
+        <div class="dish"><div><b>Saffron Rice Pudding</b><i>rose, toasted almond</i></div><span>$9</span></div>
+        <div class="dish"><div><b>Date &amp; Tahini Tart</b><i>sesame cream, sea salt</i></div><span>$11</span></div>
+        <div class="dish"><div><b>Cardamom Coffee</b><i>served with a piece of halva</i></div><span>$5</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap story-grid">
+    <div class="story-art" role="img" aria-label="Restaurant interior detail"></div>
+    <div class="story-text">
+      <span class="eyebrow">Our Story</span>
+      <h2>Three generations at one table</h2>
+      <p>Saffron &amp; Smoke began in a small Beirut kitchen with our grandmother's notebook — pages of measurements written in pencil, stained with olive oil.</p>
+      <p>Today we cook those same recipes over charcoal, in a room designed for long evenings and loud laughter. Nothing here is rushed. Neither is the food.</p>
+      <p>We source from eleven family farms within 60 kilometres, and we change the menu with the seasons because the land does.</p>
+      <div class="signature">Nadia &amp; Rami Haddad<small>Founders</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">The Room</span>
+        <h2>Warm light, warm plates</h2>
+      </div>
+      <p>Intimate booths, a charcoal counter, and a courtyard built for summer nights.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="tile">🕯️</div>
+      <div class="tile">🔥</div>
+      <div class="tile">🍷</div>
+      <div class="tile">🌿</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reserve" id="reserve">
+  <div class="wrap reserve-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">Reservations</span>
+      <h2>Save a seat at our table</h2>
+      <p>We hold a handful of walk-in seats at the counter each night, but the dining room books quickly — especially Thursday through Saturday.</p>
+      <p style="margin-top:18px;font-size:.9rem">12 Cedar Lane, Beirut · +961 1 234 567<br>Tuesday – Sunday, 18:00 – 00:30</p>
+    </div>
+    <form class="reserve-form" id="resForm">
+      <div class="field"><label for="rname">Name</label><input id="rname" required placeholder="Your name"></div>
+      <div class="field"><label for="rphone">Phone</label><input id="rphone" required placeholder="+961 ..."></div>
+      <div class="field"><label for="rdate">Date</label><input id="rdate" type="date" required></div>
+      <div class="field"><label for="rguests">Guests</label>
+        <select id="rguests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6+ guests</option></select>
+      </div>
+      <div class="field full"><label for="rnote">Anything we should know?</label><input id="rnote" placeholder="Allergies, celebrations, seating preference"></div>
+      <button class="btn" type="submit">Request Reservation</button>
+      <p class="form-msg" id="rmsg">Thank you — we'll confirm your table by phone shortly.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#f4ecdc">Saffron &amp; Smoke<span style="color:#7d8a81">Levantine Kitchen</span></div>
+        <p>A modern Levantine kitchen in the heart of Beirut. Charcoal, saffron, and the art of gathering.</p>
+      </div>
+      <div><h4>Visit</h4><ul><li>12 Cedar Lane</li><li>Beirut, Lebanon</li><li>Tue – Sun</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">+961 1 234 567</a></li><li><a href="#">hello@saffronandsmoke.com</a></li><li><a href="#">Private Events</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">Newsletter</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Saffron &amp; Smoke. All rights reserved.</span>
+      <span>Designed &amp; built by <a href="../index.html" target="_top" style="color:var(--gold)">PixelCraft Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.addEventListener('click', function(e){ if(e.target.tagName === 'A') menu.classList.remove('open'); });
+
+  var form = document.getElementById('resForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('rmsg').classList.add('show');
+    form.reset();
+  });
+</script>
+</body>
+</html>

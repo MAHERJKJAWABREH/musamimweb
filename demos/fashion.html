@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Muse — Modern Wardrobe, Made in Small Runs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111110; --ink-2:#1c1c1a; --paper:#fbfaf7; --paper-2:#f1efea;
+  --gold:#b08d57; --muted:#7b7873; --line:rgba(17,17,16,.14);
+  --serif:'Bodoni Moda',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 34px}
+
+.pbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 20px;background:#111110;color:#eae7e0;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.pbar a{display:inline-flex;gap:7px;align-items:center;opacity:.8}
+.pbar a:hover{opacity:1;color:var(--gold)}
+.pbar strong{color:var(--gold);font-weight:500}
+
+.nav{position:sticky;top:33px;z-index:50;background:rgba(251,250,247,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{font-family:var(--serif);font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase}
+.brand em{font-style:normal;color:var(--gold)}
+.nav nav{display:flex;gap:32px}
+.nav nav a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:.25s;position:relative}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--gold);transition:.3s}
+.nav nav a:hover::after{width:100%}
+.nav-tools{display:flex;align-items:center;gap:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-tools button{background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;color:var(--muted)}
+.nav-tools button:hover{color:var(--ink)}
+.nav-tools .bag{position:relative}
+.nav-tools .bag b{position:absolute;top:-9px;right:-11px;background:var(--gold);color:#fff;font-size:.6rem;min-width:16px;height:16px;
+  border-radius:100px;display:grid;place-items:center;letter-spacing:0;font-weight:600}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:none;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.burger i{width:19px;height:1px;background:var(--ink);display:block}
+
+.hero{padding:56px 0 0}
+.hero-in{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding-bottom:56px}
+.kicker{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:22px}
+.hero h1{font-size:clamp(2.7rem,6vw,5rem);margin-bottom:26px}
+.hero h1 em{font-style:italic;color:var(--ink-2)}
+.hero p{color:var(--muted);max-width:400px;font-size:.98rem;margin-bottom:34px}
+.hero-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.btn-line{display:inline-flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:7px;transition:.3s}
+.btn-line:hover{color:var(--gold);border-color:var(--gold);gap:18px}
+.hero-note{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-visual{position:relative;aspect-ratio:4/4.4;background:linear-gradient(160deg,#ded8cf,#b8b0a4);overflow:hidden;display:grid;place-items:center}
+.hero-visual::before{content:'';position:absolute;inset:20px;border:1px solid rgba(255,255,255,.5);z-index:1}
+.hero-visual .model{font-size:9rem;filter:drop-shadow(0 30px 50px rgba(0,0,0,.18))}
+.hero-visual .cap{position:absolute;bottom:26px;left:26px;z-index:2;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:#4e4a44}
+.hero-visual .vert{position:absolute;right:-4px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;
+  font-family:var(--serif);font-size:.85rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(17,17,16,.35)}
+
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.ticker-in{display:flex;gap:56px;padding:14px 0;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:46px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.9rem,4vw,3rem)}
+.sec-head .kicker{margin-bottom:12px}
+.sec-head a{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px}
+
+.arrivals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.item{position:relative}
+.item-img{aspect-ratio:3/4;background:var(--paper-2);display:grid;place-items:center;font-size:3.2rem;position:relative;overflow:hidden;transition:.5s}
+.item:hover .item-img{background:#e7e3db}
+.item-img .tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--paper);font-size:.56rem;letter-spacing:.18em;
+  text-transform:uppercase;padding:4px 9px}
+.item-img .quick{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);text-align:center;
+  padding:11px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;transform:translateY(100%);transition:.35s;border:0;cursor:pointer;font-family:var(--sans)}
+.item:hover .quick{transform:translateY(0)}
+.item-info{padding-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.item-info h3{font-family:var(--sans);font-size:.86rem;font-weight:500;letter-spacing:.01em;line-height:1.3}
+.item-info span{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.item-info small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+.look{background:var(--ink);color:var(--paper);padding:0}
+.look-in{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.look-art{background:linear-gradient(150deg,#2a2a27,#0f0f0e);display:grid;place-items:center;font-size:9rem;position:relative;overflow:hidden}
+.look-art::after{content:'';position:absolute;inset:26px;border:1px solid rgba(251,250,247,.16)}
+.look-text{padding:70px 64px;display:flex;flex-direction:column;justify-content:center}
+.look-text .kicker{color:var(--gold)}
+.look-text h2{font-size:clamp(2rem,3.8vw,3.2rem);margin-bottom:22px;color:var(--paper)}
+.look-text p{color:rgba(251,250,247,.6);max-width:400px;margin-bottom:30px;font-size:.95rem}
+.look-text .btn-line{color:var(--paper);border-color:rgba(251,250,247,.4)}
+.look-text .btn-line:hover{color:var(--gold);border-color:var(--gold)}
+
+.atelier{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.atelier-art{aspect-ratio:1/1.1;background:linear-gradient(160deg,#cfc7ba,#a89f92);position:relative;display:grid;place-items:center;font-size:5rem}
+.atelier-art::before{content:'';position:absolute;inset:18px;border:1px solid rgba(255,255,255,.45)}
+.atelier h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:20px}
+.atelier p{color:var(--muted);margin-bottom:16px;font-size:.96rem}
+.facts{display:flex;gap:40px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-size:1.5rem;margin-bottom:2px}
+.facts span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.quote{background:var(--paper-2);text-align:center}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.8vw,2.1rem);line-height:1.4;max-width:840px;margin:0 auto 22px}
+.quote cite{font-style:normal;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+.newsletter{border-top:1px solid var(--line)}
+.news-in{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.news-in h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:10px}
+.news-in p{color:var(--muted);font-size:.92rem;max-width:400px}
+.news-form{display:flex;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.news-form input{flex:1;border:0;background:none;outline:none;font-family:var(--sans);font-size:.92rem;padding:7px 0}
+.news-form button{background:none;border:0;cursor:pointer;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--sans)}
+.news-note{display:block;font-size:.7rem;color:var(--muted);margin-top:12px}
+
+.foot{background:#0c0c0b;color:#b6b1a8;padding:66px 0 26px;font-size:.84rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot h4{font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:#8a857c;margin-bottom:16px;font-weight:500}
+.foot ul{display:grid;gap:9px}
+.foot a:hover{color:var(--gold)}
+.foot-brand .brand{color:#f4f2ed;margin-bottom:14px}
+.foot-brand p{max-width:280px;color:#8a857c;font-size:.84rem}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;color:#77726a;font-size:.72rem}
+
+@media(max-width:1000px){
+  .hero-in,.atelier,.news-in,.look-in{grid-template-columns:1fr}
+  .hero-visual{max-width:440px}
+  .arrivals{grid-template-columns:1fr 1fr}
+  .look-art{min-height:320px}
+  .look-text{padding:48px 34px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav nav{display:none;position:absolute;top:78px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:14px 34px}
+  .burger{display:flex}
+  .nav-tools .hide-sm{display:none}
+  .wrap{padding:0 22px}
+  section{padding:70px 0}
+  .facts{gap:24px;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar">
+  <a href="../portfolio.html" target="_top">← Back to PixelCraft Studio</a>
+  <span>Live demo · <strong>Atelier Muse</strong></span>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">Atelier <em>Muse</em></a>
+    <nav id="menu">
+      <a href="#new">New In</a>
+      <a href="#look">Lookbook</a>
+      <a href="#atelier">The Atelier</a>
+      <a href="#journal">Journal</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="hide-sm">Search</button>
+      <button class="hide-sm">Account</button>
+      <button class="bag">Bag <b id="bagNum">0</b></button>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-in">
+      <div>
+        <span class="kicker">Spring / Summer 25</span>
+        <h1>The wardrobe, <em>edited</em></h1>
+        <p>Considered pieces in natural fibres, produced in runs of fifty. Designed in Paris, made in Portugal, worn for years.</p>
+        <div class="hero-actions">
+          <a href="#new" class="btn-line">Shop New Arrivals <span>→</span></a>
+          <span class="hero-note">Free shipping over $250</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="model">🧥</span>
+        <span class="cap">Look 04 — The Wool Overcoat</span>
+        <span class="vert">Atelier Muse</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="wrap ticker-in">
+    <span>Made in small runs</span><span>·</span><span>Natural fibres only</span><span>·</span>
+    <span>Complimentary alterations</span><span>·</span><span>Carbon-neutral delivery</span><span>·</span>
+    <span>Repairs for life</span>
+  </div>
+</div>
+
+<section id="new">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">New In</span>
+        <h2>Arrivals, week 12</h2>
+      </div>
+      <a href="#">View all 48 pieces</a>
+    </div>
+    <div class="arrivals">
+      <article class="item">
+        <div class="item-img">🧥<span class="tag">New</span><button class="quick" data-add>Add to Bag</button></div>
+        <div class="item-info"><div><h3>The Wool Overcoat</h3><small>Camel · Merino</small></div><span>$680</span></div>
+      </article>
+      <article class="item">
+        <div class="item-img">👗<button class="quick" data-add>Add to Bag</button></div>
+        <div class="item-info"><div><h3>Silk Slip Dress</h3><small>Ecru · 100% silk</small></div><span>$420</span></div>
+      </article>
+      <article class="item">
+        <div class="item-img">👖<span class="tag">Restocked</span><button class="quick" data-add>Add to Bag</button></div>
+        <div class="item-info"><div><h3>Pleated Trouser</h3><small>Charcoal · Wool</small></div><span>$310</span></div>
+      </article>
+      <article class="item">
+        <div class="item-img">👜<button class="quick" data-add>Add to Bag</button></div>
+        <div class="item-info"><div><h3>Structure Tote</h3><small>Tan · Vegetable leather</small></div><span>$540</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="look" id="look">
+  <div class="look-in">
+    <div class="look-art">👒</div>
+    <div class="look-text">
+      <span class="kicker">Lookbook Nº 07</span>
+      <h2>Light, cut clean</h2>
+      <p>Twelve pieces built around a single idea: clothes that let the wearer do the talking. Photographed in Marseille, April 2025.</p>
+      <a href="#new" class="btn-line">View the Lookbook <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="atelier">
+  <div class="wrap atelier">
+    <div class="atelier-art">✂️</div>
+    <div>
+      <span class="kicker">The Atelier</span>
+      <h2>Fewer pieces. Better made.</h2>
+      <p>We work with three family-run mills in Portugal and one atelier outside Porto. Every garment is cut, sewn, and finished by people we know by name.</p>
+      <p>We produce in small runs because overproduction is the least sustainable thing in fashion. What we make, we make to be repaired — not replaced.</p>
+      <div class="facts">
+        <div><b>50</b><span>Pieces per run</span></div>
+        <div><b>3</b><span>Partner mills</span></div>
+        <div><b>100%</b><span>Natural fibres</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“The overcoat is the first piece of clothing I've owned that feels like it was made for me. Three winters in and it still looks new.”</blockquote>
+    <cite>Claire D. · Lyon</cite>
+  </div>
+</section>
+
+<section class="newsletter" id="journal">
+  <div class="wrap news-in">
+    <div>
+      <span class="kicker">The Journal</span>
+      <h2>Notes from the atelier</h2>
+      <p>Material stories, lookbook previews, and first access to new runs. Twice a month, never more.</p>
+    </div>
+    <div>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="Your email address" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <span class="news-note" id="newsNote">By subscribing you agree to our privacy policy.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">Atelier <em style="color:var(--gold);font-style:normal">Muse</em></div>
+        <p>Considered clothing in natural fibres. Designed in Paris, made in Portugal.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#">New In</a></li><li><a href="#">Outerwear</a></li><li><a href="#">Dresses</a></li><li><a href="#">Accessories</a></li></ul></div>
+      <div><h4>Atelier</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Materials</a></li><li><a href="#">Repairs</a></li><li><a href="#">Stockists</a></li></ul></div>
+      <div><h4>Care</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Atelier Muse. All rights reserved.</span>
+      <span>Designed &amp; built by <a href="../index.html" target="_top" style="color:var(--gold)">PixelCraft Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var bag = 0, bagNum = document.getElementById('bagNum');
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      bag++;
+      bagNum.textContent = bag;
+      btn.textContent = 'Added ✓';
+      setTimeout(function(){ btn.textContent = 'Add to Bag'; }, 1100);
+    });
+  });
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.addEventListener('click', function(e){ if(e.target.tagName === 'A') menu.classList.remove('open'); });
+  document.getElementById('newsForm').addEventListener('submit', function(e){
+    e.preventDefault(); this.reset();
+    document.getElementById('newsNote').textContent = 'Thank you — you are on the list.';
+  });
+</script>
+</body>
+</html>

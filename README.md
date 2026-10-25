@@ -1,0 +1,110 @@
+# PixelCraft Studio — Creative Web Design Agency
+
+A refined, multi-page marketing website for a fictional web design agency that builds sites for restaurants, furniture stores, supermarkets, and more.
+
+Typography: **Instrument Serif** (display) paired with **Inter** (interface).
+
+## Pages
+
+| File | Description |
+|------|-------------|
+| `index.html` | Home — hero, industries, featured projects, services, process, testimonials, live demo showcase, CTA |
+| `services.html` | Services — service breakdown, industry solutions, tech stack, pricing packages |
+| `portfolio.html` | Portfolio — filterable project grid with search, load more, and live-site preview modals |
+| `about.html` | About — mission, stats, team, values, company timeline |
+| `contact.html` | Contact — validated enquiry form with success state + FAQ accordion |
+
+## Live demo websites
+
+`demos/` contains **eight complete, self-contained websites** — one per industry. Each one has its own
+brand identity, type pairing, colour palette, responsive layout, and working interactions (reservations,
+cart counters, filters, accordions, form states).
+
+| File | Brand | Industry |
+|------|-------|----------|
+| `demos/restaurant.html` | Saffron & Smoke | Restaurant |
+| `demos/furniture.html` | Nordhaus Living | Furniture |
+| `demos/supermarket.html` | FreshCart Market | Supermarket |
+| `demos/fashion.html` | Atelier Muse | Fashion |
+| `demos/healthcare.html` | Vitalis Care | Healthcare |
+| `demos/real-estate.html` | Skyline Estates | Real estate |
+| `demos/technology.html` | Orbit Analytics | Technology / SaaS |
+| `demos/finance.html` | Meridian Capital | Finance |
+
+They are reachable in three ways:
+
+1. **Home → Live Demos** grid (browser windows that open the real site)
+2. **Home → featured project cards** (open the matching demo)
+3. **Portfolio → any project** (modal loads the live site in an embedded browser frame, plus an
+   "Open Full Website" link)
+
+Each demo has a slim top bar linking back to the portfolio, so previewing is never a dead end.
+
+## Files
+
+- `styles.css` — all styling (dark theme, gradient accents, responsive grid, animations)
+- `script.js` — all data and interactivity (no build step, no dependencies)
+- `demos/*.html` — standalone demo websites (inline CSS + JS, no shared dependencies)
+
+## Features
+
+- **Portfolio filtering** by industry (restaurants, furniture, supermarkets, fashion, healthcare, real estate, technology, finance)
+- **Live search** across project titles, descriptions, clients, and tech
+- **Load more** pagination on the portfolio grid
+- **Embedded live website preview** inside the project modal (iframe) with a full-site link
+- **Eight complete demo websites** built as real, browsable sites
+- **URL filter support** — `portfolio.html?filter=restaurant` opens pre-filtered
+- **Contact form validation** (required fields, email format, phone, message length) + success screen
+- **Testimonials carousel** with autoplay, dots, and prev/next controls
+- **Animated counters** and **scroll-reveal** effects
+- **Canvas particle** hero background
+- **Accessible** — keyboard-navigable cards, ARIA attributes, reduced-motion support
+- Fully **responsive** from mobile to desktop
+
+## Run it
+
+Just open `index.html` in your browser — no installation, build step, or server required.
+
+For a local server instead:
+
+```bash
+npx serve .
+# or
+npx http-server .
+```
+
+## Deploy (Cloudflare Workers / static assets)
+
+This repo is ready for `npx wrangler deploy`. There is **no build step** — the HTML/CSS/JS at the repo root is the output.
+
+| File | Purpose |
+|------|---------|
+| `wrangler.jsonc` | Tells Wrangler to serve the repo root as static assets (`assets.directory: "./"`) |
+| `.assetsignore` | Keeps tooling files (`README.md`, `wrangler.jsonc`, `.git`, `.wrangler`, …) out of the public site |
+| `.gitignore` | Ignores local `.wrangler/` and `.tmpout/` folders |
+
+Routing is set to `html_handling: "auto-trailing-slash"`, so:
+
+- `/` → serves `index.html`
+- `/portfolio.html` → 307 → `/portfolio` (served from `portfolio.html`)
+- `/demos/restaurant.html` → 307 → `/demos/restaurant`
+- missing pages → plain `404`
+
+Deploy from the repo root:
+
+```bash
+npx wrangler deploy
+```
+
+For a Cloudflare **Workers Build**, set the deploy command to `npx wrangler deploy` and leave the build command empty. For **Cloudflare Pages**, use build output directory `/` (or none) and the framework preset **None**.
+
+> Note: `.assetsignore` also excludes `README.md`, so the docs are not publicly served.
+
+## Customizing
+
+All content lives in plain objects at the top of `script.js`:
+
+- `INDUSTRIES`, `PROJECTS`, `SERVICES`, `PROCESS_STEPS`
+- `TESTIMONIALS`, `TEAM`, `VALUES`, `TIMELINE`, `FAQS`
+
+Colors, spacing, and typography are defined as CSS variables in `:root` at the top of `styles.css`.

@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshCart Market — Fresh Groceries, Delivered in 30 Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#12653f; --green-2:#0c4a2e; --lime:#c8f169; --orange:#ff7a1a;
+  --paper:#ffffff; --wash:#f4f8f4; --ink:#15241c; --muted:#5e6f64;
+  --line:rgba(21,36,28,.12); --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+.pbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 20px;background:#0c1c14;color:#d7e8dc;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase}
+.pbar a{display:inline-flex;gap:7px;align-items:center;opacity:.85}
+.pbar a:hover{opacity:1;color:var(--lime)}
+.pbar strong{color:var(--lime);font-weight:600}
+
+.topbar{background:var(--green);color:#dff3e6;font-size:.78rem;padding:7px 0;margin-top:33px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.topbar b{color:var(--lime)}
+
+.nav{position:sticky;top:33px;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:22px;height:80px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.3rem;letter-spacing:-.04em;flex-shrink:0}
+.brand i{width:34px;height:34px;border-radius:11px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-style:normal;font-size:1rem}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--wash);border:1px solid var(--line);border-radius:100px;padding:11px 18px;min-width:120px}
+.search input{border:0;background:none;outline:none;font-family:var(--sans);font-size:.9rem;width:100%;color:var(--ink)}
+.search span{font-size:.95rem;opacity:.5}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:100px;font-size:.84rem;font-weight:600;transition:.25s;border:1px solid transparent;white-space:nowrap}
+.pill.ghost{background:var(--wash);border-color:var(--line)}
+.pill.ghost:hover{background:#e6efe7}
+.pill.solid{background:var(--green);color:#fff}
+.pill.solid:hover{background:var(--green-2)}
+.cart{position:relative}
+.cart b{position:absolute;top:-6px;right:-2px;background:var(--orange);color:#fff;font-size:.62rem;min-width:18px;height:18px;
+  border-radius:100px;display:grid;place-items:center;padding:0 4px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:none;border-radius:12px;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.burger i{width:18px;height:2px;background:var(--ink);display:block;border-radius:2px}
+
+.hero{padding:54px 0 70px;background:linear-gradient(180deg,var(--wash),#fff)}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#e6f5ea;color:var(--green);border-radius:100px;
+  padding:7px 15px;font-size:.76rem;font-weight:600;margin-bottom:20px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block}
+.hero h1{font-size:clamp(2.4rem,5.2vw,3.9rem);margin-bottom:18px}
+.hero h1 u{text-decoration:none;color:var(--green);position:relative;white-space:nowrap}
+.hero h1 u::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:9px;background:var(--lime);z-index:-1;border-radius:4px}
+.hero p{color:var(--muted);font-size:1.02rem;max-width:440px;margin-bottom:28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.hero-stats{display:flex;gap:34px;border-top:1px solid var(--line);padding-top:22px}
+.hero-stats div b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.03em}
+.hero-stats div span{font-size:.76rem;color:var(--muted);font-weight:500}
+
+.hero-art{position:relative;background:var(--green);border-radius:26px;padding:30px;color:#fff;overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-art::before{content:'';position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(200,241,105,.16);top:-90px;right:-70px}
+.hero-art::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06);bottom:-80px;left:-60px}
+.hero-art .delivery{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);
+  border-radius:100px;padding:8px 15px;font-size:.78rem;font-weight:600;width:fit-content}
+.hero-art h3{position:relative;z-index:1;font-size:1.9rem;max-width:280px;margin-top:18px}
+.hero-art ul{position:relative;z-index:1;display:grid;gap:10px;margin-top:22px}
+.hero-art li{display:flex;gap:10px;font-size:.86rem;color:#d5eddd}
+.hero-art li::before{content:'✓';color:var(--lime);font-weight:700}
+.hero-art .basket{position:relative;z-index:1;margin-top:20px;font-size:3rem;align-self:flex-end}
+
+.cats{padding:70px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.sec-head p{color:var(--muted);font-size:.9rem;margin-top:6px}
+.sec-head a{font-size:.82rem;font-weight:600;color:var(--green);border-bottom:2px solid var(--lime);padding-bottom:3px}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{background:var(--wash);border:1px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;transition:.25s;cursor:pointer}
+.cat:hover{background:#fff;border-color:var(--green);transform:translateY(-3px);box-shadow:0 12px 28px rgba(21,36,28,.07)}
+.cat span{display:block;font-size:1.9rem;margin-bottom:8px}
+.cat b{font-size:.8rem;font-weight:600;display:block}
+.cat small{font-size:.66rem;color:var(--muted)}
+
+.deals{padding:70px 0;background:var(--wash)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(21,36,28,.09)}
+.prod-img{aspect-ratio:1/.95;background:#eef5ef;display:grid;place-items:center;font-size:2.6rem;position:relative}
+.prod-img .off{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-size:.62rem;font-weight:700;padding:4px 9px;border-radius:100px}
+.prod-img .fav{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:.75rem;cursor:pointer}
+.prod-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod-body .unit{font-size:.7rem;color:var(--muted);font-weight:500}
+.prod-body h4{font-size:.92rem;font-weight:700;letter-spacing:-.01em}
+.stars{font-size:.66rem;color:#f2a33c;letter-spacing:1px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price-row .p{display:flex;align-items:baseline;gap:6px}
+.price-row b{font-size:1rem;font-weight:800}
+.price-row s{font-size:.72rem;color:var(--muted)}
+.add{width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;border:0;font-size:1.1rem;cursor:pointer;transition:.2s;display:grid;place-items:center;flex-shrink:0}
+.add:hover{background:var(--green-2);transform:scale(1.06)}
+
+.why{padding:76px 0}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:#fff;transition:.25s}
+.why-card:hover{border-color:var(--green);box-shadow:0 14px 30px rgba(21,36,28,.07)}
+.why-card .ic{width:46px;height:46px;border-radius:13px;background:#e6f5ea;display:grid;place-items:center;font-size:1.2rem;margin-bottom:16px}
+.why-card h3{font-size:1.05rem;margin-bottom:6px}
+.why-card p{font-size:.86rem;color:var(--muted)}
+
+.banner{background:var(--green);color:#fff;border-radius:26px;padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;overflow:hidden;position:relative}
+.banner::after{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(200,241,105,.14);right:-100px;top:-120px}
+.banner h2{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:12px}
+.banner p{color:#cfe6d8;font-size:.94rem;max-width:430px}
+.banner .code{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:14px;padding:18px 22px;text-align:center;position:relative;z-index:1}
+.banner .code small{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#b7d4c2;margin-bottom:4px}
+.banner .code b{font-size:1.5rem;letter-spacing:.06em;color:var(--lime)}
+
+.foot{background:#0b1a13;color:#a9bdb1;padding:58px 0 26px;font-size:.86rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot h4{color:#fff;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+.foot ul{display:grid;gap:8px}
+.foot a:hover{color:var(--lime)}
+.foot-brand .brand{color:#fff;margin-bottom:12px}
+.foot-brand p{max-width:280px;font-size:.84rem;color:#8fa79a}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;color:#7e9488;font-size:.74rem}
+
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:34px}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .banner{grid-template-columns:1fr;padding:34px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav .search{display:none}
+}
+@media(max-width:760px){
+  .nav .pill.ghost{display:none}
+  .burger{display:flex}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:20px;flex-wrap:wrap}
+  .wrap{padding:0 18px}
+  .topbar .wrap{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar">
+  <a href="../portfolio.html" target="_top">← Back to PixelCraft Studio</a>
+  <span>Live demo · <strong>FreshCart Market</strong></span>
+</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>🚚 <b>Free delivery</b> on orders over $35</span>
+    <span>Delivering to <b>Downtown · 10001</b></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand"><i>🛒</i>FreshCart</a>
+    <label class="search">
+      <span>🔍</span>
+      <input type="search" placeholder="Search milk, avocados, bread…" aria-label="Search products">
+    </label>
+    <div class="nav-actions">
+      <a href="#" class="pill ghost">Sign in</a>
+      <a href="#" class="pill solid cart">Cart <b id="cartNum">0</b></a>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="chip"><i></i>30-minute delivery · 4.9 rated</span>
+      <h1>Groceries that arrive <u>before you miss them</u></h1>
+      <p>Fresh produce, pantry staples, and local brands — picked the same morning, delivered to your door in under thirty minutes.</p>
+      <div class="hero-cta">
+        <a href="#deals" class="pill solid">Start Shopping</a>
+        <a href="#cats" class="pill ghost">Browse Categories</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,800+</b><span>Products in stock</span></div>
+        <div><b>28 min</b><span>Average delivery</span></div>
+        <div><b>92%</b><span>Reorder rate</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="delivery">⚡ Delivering now in your area</span>
+      <h3>Your weekly shop, sorted in minutes.</h3>
+      <ul>
+        <li>Same-day picking from local farms</li>
+        <li>One-tap reorder of favourites</li>
+        <li>Live driver tracking</li>
+      </ul>
+      <span class="basket">🧺</span>
+    </div>
+  </div>
+</section>
+
+<section class="cats" id="cats">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Shop by category</h2>
+        <p>Everything for the week ahead.</p>
+      </div>
+      <a href="#deals">View all departments</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat"><span>🥬</span><b>Produce</b><small>412 items</small></div>
+      <div class="cat"><span>🥛</span><b>Dairy</b><small>186 items</small></div>
+      <div class="cat"><span>🍞</span><b>Bakery</b><small>94 items</small></div>
+      <div class="cat"><span>🥩</span><b>Butcher</b><small>128 items</small></div>
+      <div class="cat"><span>🧃</span><b>Drinks</b><small>240 items</small></div>
+      <div class="cat"><span>🧴</span><b>Household</b><small>310 items</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="deals" id="deals">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Today's deals</h2>
+        <p>Prices refreshed every morning at 6am.</p>
+      </div>
+      <a href="#">See all offers</a>
+    </div>
+    <div class="prod-grid">
+      <article class="prod">
+        <div class="prod-img">🥑<span class="off">-30%</span><span class="fav">♡</span></div>
+        <div class="prod-body">
+          <span class="unit">Hass · 4 pack</span>
+          <h4>Organic Avocados</h4>
+          <span class="stars">★★★★★</span>
+          <div class="price-row"><div class="p"><b>$4.19</b><s>$5.99</s></div><button class="add" data-add>+</button></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img">🍞<span class="fav">♡</span></div>
+        <div class="prod-body">
+          <span class="unit">Sourdough · 800g</span>
+          <h4>Country Loaf</h4>
+          <span class="stars">★★★★★</span>
+          <div class="price-row"><div class="p"><b>$6.50</b></div><button class="add" data-add>+</button></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img">🥛<span class="off">-15%</span><span class="fav">♡</span></div>
+        <div class="prod-body">
+          <span class="unit">Grass-fed · 1L</span>
+          <h4>Whole Milk</h4>
+          <span class="stars">★★★★☆</span>
+          <div class="price-row"><div class="p"><b>$2.89</b><s>$3.40</s></div><button class="add" data-add>+</button></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img">🍓<span class="off">-20%</span><span class="fav">♡</span></div>
+        <div class="prod-body">
+          <span class="unit">Local · 500g</span>
+          <h4>Strawberries</h4>
+          <span class="stars">★★★★★</span>
+          <div class="price-row"><div class="p"><b>$5.20</b><s>$6.50</s></div><button class="add" data-add>+</button></div>
+        </div>
+      </article>
+    </div>
+    <div class="banner" style="margin-top:34px">
+      <div>
+        <h2>First order? Take 20% off.</h2>
+        <p>New customers get 20% off their first basket plus free delivery. No minimum spend, no subscription required.</p>
+      </div>
+      <div class="code"><small>Use code</small><b>FRESH20</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Why shop with FreshCart</h2><p>Built for people who don't have time to queue.</p></div></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="ic">⚡</div><h3>30-minute delivery</h3><p>Order before 9pm and track your driver live from the store to your door.</p></div>
+      <div class="why-card"><div class="ic">🌱</div><h3>Freshness guarantee</h3><p>Not happy with an item? We refund it instantly — no photos, no forms.</p></div>
+      <div class="why-card"><div class="ic">🔁</div><h3>Smart reordering</h3><p>We learn your weekly staples and build a basket in one tap.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#fff"><i>🛒</i>FreshCart</div>
+        <p>Fresh groceries from local growers, delivered in thirty minutes.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#">Produce</a></li><li><a href="#">Dairy</a></li><li><a href="#">Bakery</a></li><li><a href="#">Offers</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Press</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Delivery areas</a></li><li><a href="#">Refunds</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 FreshCart Inc. All rights reserved.</span>
+      <span>Designed &amp; built by <a href="../index.html" target="_top" style="color:var(--lime)">PixelCraft Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var count = 0, cartNum = document.getElementById('cartNum');
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      count++;
+      cartNum.textContent = count;
+      btn.textContent = '✓';
+      setTimeout(function(){ btn.textContent = '+'; }, 900);
+    });
+  });
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function(){ document.querySelector('.nav-actions').classList.toggle('open'); });
+</script>
+</body>
+</html>

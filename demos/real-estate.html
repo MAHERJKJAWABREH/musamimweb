@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Estates — Exceptional Homes in the City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2238; --navy-2:#173251; --gold:#c8a35a; --gold-soft:#e4cfa4;
+  --cream:#f7f4ee; --cream-2:#efeade; --ink:#16202b; --muted:#6b7683;
+  --line:rgba(22,32,43,.13); --serif:'Marcellus',Georgia,serif; --sans:'Karla',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.66;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.005em}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+
+.pbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 20px;background:#0a1726;color:#d9dddf;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.pbar a{display:inline-flex;gap:7px;align-items:center;opacity:.85}
+.pbar a:hover{opacity:1;color:var(--gold)}
+.pbar strong{color:var(--gold);font-weight:600}
+
+.nav{position:sticky;top:33px;z-index:50;background:rgba(247,244,238,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:84px;gap:22px}
+.brand{font-family:var(--serif);font-size:1.45rem;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.brand span{display:block;font-family:var(--sans);font-size:.52rem;letter-spacing:.42em;color:var(--muted);margin-top:6px}
+.nav nav{display:flex;gap:30px}
+.nav nav a{font-size:.86rem;color:var(--muted);transition:.2s;position:relative}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--gold);transition:.3s}
+.nav nav a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-phone{font-size:.86rem;font-weight:600;color:var(--navy);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;font-family:var(--sans);font-size:.82rem;
+  font-weight:600;letter-spacing:.04em;background:var(--navy);color:var(--cream);border:1px solid var(--navy);cursor:pointer;transition:.25s;white-space:nowrap}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.btn.outline{background:transparent;color:var(--navy);border-color:rgba(15,34,56,.3)}
+.btn.outline:hover{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:none;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.burger i{width:19px;height:1px;background:var(--ink);display:block}
+
+.hero{position:relative;background:var(--navy);color:#eef1f3;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(circle at 78% 22%,rgba(200,163,90,.22),transparent 46%),
+  radial-gradient(circle at 12% 82%,rgba(23,50,81,.9),transparent 55%),
+  linear-gradient(120deg,#0b1b2d,#0f2238 55%,#16304c)}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;padding:84px 0 96px}
+.kicker{display:inline-block;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--gold-soft)}
+.hero p{color:#b7c3ce;max-width:440px;font-size:1rem;margin-bottom:36px}
+.hero-stats{display:flex;gap:42px;padding-top:25px;border-top:1px solid rgba(255,255,255,.16);flex-wrap:wrap}
+.hero-stats b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--gold-soft)}
+.hero-stats span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#93a4b3}
+
+.hero-art{position:relative;aspect-ratio:4/4.3;border:1px solid rgba(255,255,255,.16);padding:18px}
+.hero-art-in{height:100%;background:linear-gradient(160deg,#21405f,#132a44);display:grid;place-items:center;font-size:7rem;position:relative;overflow:hidden}
+.hero-art-in::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,16,27,.7),transparent 55%)}
+.hero-art .plate{position:absolute;z-index:1;bottom:28px;left:28px;right:28px;background:rgba(6,16,27,.72);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.16);padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hero-art .plate b{display:block;font-family:var(--serif);font-size:1.05rem;color:#fff}
+.hero-art .plate span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#9fb0be}
+.hero-art .plate .price{font-family:var(--serif);font-size:1.25rem;color:var(--gold-soft)}
+
+.searchbar{position:relative;z-index:2;margin-bottom:-38px}
+.search-in{background:var(--cream);border:1px solid var(--line);box-shadow:0 22px 50px rgba(9,20,33,.22);
+  display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:0;align-items:stretch}
+.sfield{padding:16px 22px;border-right:1px solid var(--line);display:grid;gap:3px}
+.sfield:last-of-type{border-right:0}
+.sfield label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sfield input,.sfield select{border:0;background:none;outline:none;font-family:var(--sans);font-size:.92rem;color:var(--ink);padding:2px 0}
+.search-in .btn{border-radius:0;padding:0 34px}
+
+.strip{padding:74px 0 0}
+.quick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:.8rem;color:var(--muted)}
+.quick span{color:var(--muted)}
+.quick a{border-bottom:1px solid var(--line);padding-bottom:2px}
+.quick a:hover{color:var(--navy);border-color:var(--gold)}
+
+section{padding:88px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head .kicker{margin-bottom:12px;color:var(--gold)}
+.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
+.sec-head p{color:var(--muted);max-width:400px;font-size:.94rem}
+.sec-head a{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--navy);padding-bottom:4px}
+
+.listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.listing{background:#fff;border:1px solid var(--line);transition:.3s;overflow:hidden}
+.listing:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(15,34,56,.12)}
+.listing-img{aspect-ratio:4/3;display:grid;place-items:center;font-size:3rem;position:relative}
+.listing:nth-child(1) .listing-img{background:linear-gradient(150deg,#c2cdd8,#8ea3b6)}
+.listing:nth-child(2) .listing-img{background:linear-gradient(150deg,#cfc4b2,#a3937a)}
+.listing:nth-child(3) .listing-img{background:linear-gradient(150deg,#b8c6bd,#829a8a)}
+.listing-img .status{position:absolute;top:12px;left:12px;background:var(--navy);color:#fff;font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;padding:5px 11px}
+.listing-img .status.sold{background:var(--gold);color:var(--navy)}
+.listing-body{padding:20px 20px 24px}
+.listing-body .price{font-family:var(--serif);font-size:1.4rem;color:var(--navy);margin-bottom:3px}
+.listing-body h3{font-size:1.08rem;margin-bottom:4px}
+.listing-body .addr{font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.specs{display:flex;gap:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.specs span{display:flex;align-items:center;gap:6px}
+
+.hoods{background:var(--cream-2)}
+.hood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hood{position:relative;aspect-ratio:4/4.6;overflow:hidden;display:flex;align-items:flex-end;padding:24px;color:#fff;transition:.4s}
+.hood::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(9,20,33,.85),transparent 58%);transition:.4s}
+.hood:hover::after{background:linear-gradient(to top,rgba(9,20,33,.92),rgba(9,20,33,.25))}
+.hood .inner{position:relative;z-index:1}
+.hood h3{font-size:1.5rem;margin-bottom:2px}
+.hood span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.h1{background:linear-gradient(150deg,#4f6b85,#1c3350)}
+.h2{background:linear-gradient(150deg,#7d6f5b,#403830)}
+.h3{background:linear-gradient(150deg,#6e8274,#2d4237)}
+
+.why{background:var(--navy);color:#e8edf1}
+.why-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+.why h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:18px;color:#fff}
+.why p{color:#a9b8c4;max-width:420px}
+.why-list{display:grid;gap:0;margin-top:32px}
+.why-list div{display:flex;gap:18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);align-items:flex-start}
+.why-list b{font-family:var(--serif);color:var(--gold);font-size:1rem;min-width:28px}
+.why-list strong{display:block;font-weight:600;color:#fff;font-size:.94rem;margin-bottom:2px}
+.why-list span{font-size:.84rem;color:#a9b8c4}
+.why-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14)}
+.why-nums div{background:var(--navy);padding:34px 26px;text-align:center}
+.why-nums b{display:block;font-family:var(--serif);font-size:2.3rem;color:var(--gold-soft);line-height:1}
+.why-nums span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#93a4b3}
+
+.cta{padding:84px 0;text-align:center;background:var(--cream)}
+.cta h2{font-size:clamp(1.9rem,3.8vw,2.9rem);margin-bottom:14px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.foot{background:#091625;color:#93a4b3;padding:62px 0 26px;font-size:.86rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:38px;padding-bottom:42px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot h4{color:#fff;font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:15px;font-weight:600}
+.foot ul{display:grid;gap:9px}
+.foot a:hover{color:var(--gold)}
+.foot-brand .brand{color:#fff;margin-bottom:14px}
+.foot-brand p{max-width:290px;color:#7f929f;font-size:.84rem}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:23px;color:#6a7d8b;font-size:.74rem}
+
+@media(max-width:1000px){
+  .hero-in,.why-in{grid-template-columns:1fr;gap:40px}
+  .hero-art{max-width:420px}
+  .search-in{grid-template-columns:1fr 1fr}
+  .search-in .btn{grid-column:1/-1;padding:16px}
+  .listing-grid,.hood-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav nav{display:none;position:absolute;top:84px;left:0;right:0;background:var(--cream);flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:13px 32px}
+  .burger{display:flex}
+  .nav-phone{display:none}
+  .search-in{grid-template-columns:1fr}
+  .sfield{border-right:0;border-bottom:1px solid var(--line)}
+  .listing-grid,.hood-grid{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  section{padding:64px 0}
+  .why-nums{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar">
+  <a href="../portfolio.html" target="_top">← Back to PixelCraft Studio</a>
+  <span>Live demo · <strong>Skyline Estates</strong></span>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">Skyline<span>Estates</span></a>
+    <nav id="menu">
+      <a href="#listings">Listings</a>
+      <a href="#hoods">Neighbourhoods</a>
+      <a href="#sell">Sell With Us</a>
+      <a href="#why">About</a>
+    </nav>
+    <div class="nav-right">
+      <a href="tel:+15550194" class="nav-phone">+1 (555) 019-4400</a>
+      <a href="#contact" class="btn">Book a Viewing</a>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">Est. 2004 · 640 Homes Sold</span>
+      <h1>Exceptional homes, <em>quietly</em> found</h1>
+      <p>We represent a small number of properties at a time, chosen for light, proportion, and the way a place feels at seven in the evening.</p>
+      <div class="hero-stats">
+        <div><b>640+</b><span>Homes Sold</span></div>
+        <div><b>$1.2B</b><span>Total Volume</span></div>
+        <div><b>97%</b><span>Of Asking Price</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-art-in">🏛</div>
+      <div class="plate">
+        <div><b>The Willow House</b><span>5 bed · 4 bath · 3,400 sqft</span></div>
+        <div class="price">$2.85M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap searchbar">
+  <form class="search-in" id="searchForm">
+    <div class="sfield"><label for="loc">Location</label><input id="loc" placeholder="Neighbourhood or ZIP"></div>
+    <div class="sfield"><label for="type">Property type</label>
+      <select id="type"><option>All types</option><option>House</option><option>Apartment</option><option>Townhouse</option></select>
+    </div>
+    <div class="sfield"><label for="range">Price range</label>
+      <select id="range"><option>Any price</option><option>Under $500k</option><option>$500k – $1M</option><option>$1M – $3M</option><option>$3M+</option></select>
+    </div>
+    <button class="btn gold" type="submit">Search Homes</button>
+  </form>
+</div>
+
+<div class="strip">
+  <div class="wrap quick">
+    <span>Popular:</span>
+    <a href="#hoods">Riverside</a><a href="#hoods">Old Quarter</a><a href="#hoods">Hillside</a><a href="#hoods">The Docks</a>
+  </div>
+</div>
+
+<section style="padding-top:64px" id="listings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Featured Listings</span>
+        <h2>Currently representing</h2>
+      </div>
+      <a href="#">View all 24 listings</a>
+    </div>
+    <div class="listing-grid">
+      <article class="listing">
+        <div class="listing-img">🏡<span class="status">New</span></div>
+        <div class="listing-body">
+          <div class="price">$2,850,000</div>
+          <h3>The Willow House</h3>
+          <div class="addr">14 Willow Lane, Riverside</div>
+          <div class="specs"><span>🛏 5 bed</span><span>🛁 4 bath</span><span>📐 3,400 sqft</span></div>
+        </div>
+      </article>
+      <article class="listing">
+        <div class="listing-img">🏢<span class="status">Open House</span></div>
+        <div class="listing-body">
+          <div class="price">$1,180,000</div>
+          <h3>Ellery Loft No. 6</h3>
+          <div class="addr">88 Ellery Street, Old Quarter</div>
+          <div class="specs"><span>🛏 3 bed</span><span>🛁 2 bath</span><span>📐 1,900 sqft</span></div>
+        </div>
+      </article>
+      <article class="listing">
+        <div class="listing-img">🏘<span class="status sold">Under Offer</span></div>
+        <div class="listing-body">
+          <div class="price">$845,000</div>
+          <h3>Cedar Court Townhouse</h3>
+          <div class="addr">3 Cedar Court, Hillside</div>
+          <div class="specs"><span>🛏 3 bed</span><span>🛁 3 bath</span><span>📐 1,650 sqft</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="hoods" id="hoods">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Neighbourhoods</span>
+        <h2>Know the street before the house</h2>
+      </div>
+      <p>We publish honest guides to every area we sell in — schools, transport, noise, and all.</p>
+    </div>
+    <div class="hood-grid">
+      <a href="#" class="hood h1"><div class="inner"><h3>Riverside</h3><span>Family homes · 12 listings</span></div></a>
+      <a href="#" class="hood h2"><div class="inner"><h3>Old Quarter</h3><span>Lofts &amp; townhouses · 8 listings</span></div></a>
+      <a href="#" class="hood h3"><div class="inner"><h3>Hillside</h3><span>Views &amp; gardens · 4 listings</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap why-in">
+    <div>
+      <span class="kicker">Why Skyline</span>
+      <h2>Fewer clients. More attention.</h2>
+      <p>We take on a limited number of sellers each year so that every property gets a real campaign — not a listing and a prayer.</p>
+      <div class="why-list">
+        <div><b>01</b><div><strong>A named agent, start to finish</strong><span>You work with the same person from valuation to handover.</span></div></div>
+        <div><b>02</b><div><strong>Photography worth sharing</strong><span>Architectural photographers and film for every listing.</span></div></div>
+        <div><b>03</b><div><strong>Honest valuations</strong><span>We will tell you what your home is worth, not what you want to hear.</span></div></div>
+      </div>
+    </div>
+    <div class="why-nums">
+      <div><b>97%</b><span>Of asking price</span></div>
+      <div><b>21</b><span>Days to offer</span></div>
+      <div><b>640</b><span>Homes sold</span></div>
+      <div><b>4.9</b><span>Client rating</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="sell">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--gold);display:block;margin-bottom:14px">Thinking of Selling?</span>
+    <h2>Find out what your home is really worth</h2>
+    <p>Book a no-obligation valuation with one of our senior agents. We'll bring comparable sales, a pricing strategy, and honest advice.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn">Book a Valuation</a>
+      <a href="#listings" class="btn outline">Browse Listings</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="contact">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:26px"><div><span class="kicker" style="color:var(--gold)">Visit Us</span><h2>Come and see the office</h2></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px" class="contact-grid">
+      <div style="border:1px solid var(--line);padding:26px"><h3 style="font-size:1.05rem;margin-bottom:6px">Address</h3><p style="color:var(--muted);font-size:.9rem">120 Harbour Street<br>Suite 500, New York 10004</p></div>
+      <div style="border:1px solid var(--line);padding:26px"><h3 style="font-size:1.05rem;margin-bottom:6px">Contact</h3><p style="color:var(--muted);font-size:.9rem">+1 (555) 019-4400<br>hello@skylineestates.com</p></div>
+      <div style="border:1px solid var(--line);padding:26px"><h3 style="font-size:1.05rem;margin-bottom:6px">Hours</h3><p style="color:var(--muted);font-size:.9rem">Mon – Fri 9am – 6pm<br>Sat by appointment</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">Skyline<span style="color:#7f929f">Estates</span></div>
+        <p>A boutique agency representing exceptional homes across the city since 2004.</p>
+      </div>
+      <div><h4>Buy</h4><ul><li><a href="#">All Listings</a></li><li><a href="#">Open Houses</a></li><li><a href="#">Neighbourhoods</a></li><li><a href="#">Mortgage Calculator</a></li></ul></div>
+      <div><h4>Sell</h4><ul><li><a href="#">Book a Valuation</a></li><li><a href="#">Our Process</a></li><li><a href="#">Recent Sales</a></li><li><a href="#">Fees</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Our Agents</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Skyline Estates. Licensed real estate brokerage.</span>
+      <span>Designed &amp; built by <a href="../index.html" target="_top" style="color:var(--gold)">PixelCraft Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.addEventListener('click', function(e){ if(e.target.tagName === 'A') menu.classList.remove('open'); });
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
