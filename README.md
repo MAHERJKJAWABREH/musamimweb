@@ -111,6 +111,23 @@ For a Cloudflare **Workers Build**, set the deploy command to `npx wrangler depl
 
 > Note: `.assetsignore` also excludes `README.md`, so the docs are not publicly served.
 
+## Custom domain — musamimweb.com
+
+The site is built to live at **https://musamimweb.com**. Canonical URLs, `og:` social tags, `robots.txt` and `sitemap.xml` already point at that domain, so nothing else needs editing.
+
+**Attach the domain to the Worker (Cloudflare dashboard):**
+
+1. **Workers & Pages** → **musamimweb** → **Settings** → **Domains & Routes**.
+2. **Add** → **Custom domain** → type `musamimweb.com` → **Add domain**.
+3. Repeat for `www.musamimweb.com` if you want the `www` version served too.
+4. Cloudflare creates the DNS record and issues the certificate — usually 1–5 minutes.
+
+**If it says the record already exists:** open the zone → **DNS** → **Records** and delete the stale `A` records for `@` (they currently point at `188.114.96.7` / `188.114.97.7`) → then add the custom domain again.
+
+**Recommended:** redirect `www` to the apex so both hostnames don't serve duplicate content — **Rules** → **Redirect rules** → *if hostname equals* `www.musamimweb.com` → *dynamic redirect* to `concat("https://musamimweb.com", http.request.uri.path)` → **301**.
+
+Once attached, every `npx wrangler deploy` keeps updating the same site — the custom domain stays attached. No application-level redirect is needed because the Worker is served at both the apex and `www`.
+
 ## Customizing
 
 All content lives in plain objects at the top of `script.js`:
