@@ -1,6 +1,6 @@
-# PixelCraft Studio — Creative Web Design Agency
+# musamimweb — Web Designer in Istanbul
 
-A refined, multi-page marketing website for a fictional web design agency that builds sites for restaurants, furniture stores, supermarkets, and more.
+A refined, multi-page portfolio site for a web designer based in Istanbul, Turkey — showcasing eight complete demo websites for restaurants, furniture stores, supermarkets, fashion, healthcare, real estate, technology, and finance.
 
 Typography: **Instrument Serif** (display) paired with **Inter** (interface).
 
@@ -72,6 +72,17 @@ npx serve .
 # or
 npx http-server .
 ```
+
+## Logo & brand assets
+
+| File | Use |
+|------|-----|
+| `assets/logo-mark.png` | Emblem on a white tile — navbar + footer (square, 256×256) |
+| `assets/logo-source.jpg` | Original artwork supplied by the client (1248×1248) |
+| `assets/logo-full.png` | Full lockup — emblem + name + tagline (social, print, invoices) |
+| `assets/favicon.png` · `assets/apple-touch-icon.png` | Browser / iOS icons |
+
+To swap the logo later, replace `assets/logo-mark.png` with another **square** image — every page picks it up automatically.
 
 ## Deploy (Cloudflare Workers / static assets)
 

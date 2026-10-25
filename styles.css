@@ -1,5 +1,5 @@
 /* ==========================================
-   PixelCraft Studio — Global Styles
+   musamimweb — Global Styles
    ========================================== */
 
 :root {
@@ -1544,7 +1544,7 @@ section { position: relative; }
     .faq-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
     :root { --nav-h: 70px; }
     .hamburger { display: flex; }
     .nav-links {
@@ -1879,4 +1879,26 @@ h1, h2, h3, h4, h5 { font-weight: 400; }
 }
 @media (max-width: 860px) {
     .demo-intro { margin-top: -6px; margin-bottom: 32px; }
+}
+
+/* ---------- Logo artwork ---------- */
+/* Used once the logo image is supplied: swap <span class="logo-icon">⚡</span>
+   for <img class="logo-img" src="assets/logo.png" alt=""> (square mark)
+   or use .logo-wordmark for a full horizontal logo. */
+.logo-img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    object-fit: contain;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    padding: 0;
+}
+.logo-wordmark {
+    display: block;
+    height: 30px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
 }

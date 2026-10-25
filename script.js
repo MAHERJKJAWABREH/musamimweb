@@ -1,5 +1,5 @@
 /* ==========================================
-   PixelCraft Studio — Main Script
+   musamimweb — Main Script
    ========================================== */
 
 (function () {
@@ -264,7 +264,7 @@
 
     const TESTIMONIALS = [
         {
-            text: '"PixelCraft completely rebuilt our restaurant site and our reservations more than doubled in the first quarter. They understood our brand better than we did."',
+            text: '"musamimweb completely rebuilt our restaurant site and our reservations more than doubled in the first quarter. They understood our brand better than we did."',
             name: 'Amira Haddad', role: 'Owner, Saffron & Smoke', initials: 'AH'
         },
         {
@@ -280,7 +280,7 @@
             name: 'Leila Moreau', role: 'Founder, Atelier Muse', initials: 'LM'
         },
         {
-            text: '"Accessibility was non-negotiable for our clinic. PixelCraft delivered a WCAG-compliant portal that our older patients genuinely love using."',
+            text: '"Accessibility was non-negotiable for our clinic. musamimweb delivered a WCAG-compliant portal that our older patients genuinely love using."',
             name: 'Dr. Marcus Lee', role: 'Director, Vitalis Care', initials: 'ML'
         },
         {
@@ -306,17 +306,17 @@
     ];
 
     const TIMELINE = [
-        { year: '2013', title: 'The First Pixel', desc: 'PixelCraft starts as a two-person studio in a small apartment with one laptop and a lot of coffee.' },
+        { year: '2013', title: 'The First Pixel', desc: 'musamimweb starts as a one-person studio in a small apartment with one laptop and a lot of coffee.' },
         { year: '2016', title: 'First Big Break', desc: 'We land our first restaurant group client, setting the foundation for our hospitality practice.' },
-        { year: '2019', title: 'Going Full-Stack', desc: 'The team grows to 8 and we add in-house engineering, expanding beyond design-only projects.' },
+        { year: '2019', title: 'Going Full-Stack', desc: 'The practice grows and adds in-house engineering, expanding beyond design-only projects.' },
         { year: '2022', title: 'Award Season', desc: 'We receive our first major design award and cross the 100-project milestone.' },
-        { year: '2025', title: '150 & Counting', desc: 'Today we are a 14-person studio serving clients across 24 industries worldwide.' }
+        { year: '2025', title: '150 & Counting', desc: 'Today musamimweb works with clients across 24 industries worldwide.' }
     ];
 
     const FAQS = [
         { q: 'How long does a typical website project take?', a: 'Most projects take 4–8 weeks depending on scope. A simple marketing site can launch in 3 weeks, while a full e-commerce platform may take 10–12 weeks. We share a detailed timeline before we start.' },
         { q: 'How much does a website cost?', a: 'Projects start around $5,000 for focused landing pages and range up to $100,000+ for complex platforms. Every quote is custom-built around your scope, not a rigid template.' },
-        { q: 'Do you work with businesses outside the US?', a: 'Absolutely. We work with clients across Europe, the Middle East, and Asia. We schedule overlapping hours and handle all communication asynchronously so time zones never slow you down.' },
+        { q: 'Do you work with clients outside Turkey?', a: 'Absolutely. I work with clients across Europe, the Middle East, and Asia. We schedule overlapping hours and handle all communication asynchronously so time zones never slow you down.' },
         { q: 'Will I own the website when it is done?', a: 'Yes. You own 100% of the design files, source code, and content. We hand everything over with documentation and a training session.' },
         { q: 'Do you offer ongoing maintenance?', a: 'Yes. We offer monthly care plans covering updates, backups, security monitoring, and small design tweaks so your site stays fast and fresh.' },
         { q: 'Can you work with our existing brand?', a: 'Of course. We can design within your current brand guidelines, or help you evolve them. We will audit your existing assets before recommending a direction.' }
@@ -808,7 +808,7 @@
                         <span class="demo-dot"></span>
                         <span class="demo-dot"></span>
                         <span class="demo-dot"></span>
-                        <span class="modal-browser-url">pixelcraft.studio/${esc(demoPath)}</span>
+                        <span class="modal-browser-url">musamimweb.com/${esc(demoPath)}</span>
                     </div>
                     <div class="modal-iframe-wrap">
                         <iframe src="${esc(demoPath)}" title="Live website preview — ${esc(demoBrandFor(project))}" loading="lazy"></iframe>
@@ -816,7 +816,7 @@
                     <div class="modal-body-inner">
                         <span class="project-tag">Live website · ${esc(categoryLabel(project.category))} · ${esc(project.year)}</span>
                         <h2 id="modalTitle">${esc(demoBrandFor(project))}</h2>
-                        <p class="modal-live-note">${esc(project.title)} — a complete, working website designed and built by PixelCraft. Scroll inside the frame to explore it.</p>
+                        <p class="modal-live-note">${esc(project.title)} — a complete, working website designed and built by musamimweb. Scroll inside the frame to explore it.</p>
                         <p>${esc(project.desc)}</p>
                         <div class="modal-stats">
                             ${project.stats.map((s) => `
@@ -897,7 +897,7 @@
             <a class="demo-card reveal" href="${esc(d.path)}" style="transition-delay:${i * 60}ms">
                 <div class="demo-chrome">
                     <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
-                    <span class="demo-url">pixelcraft.studio/${esc(d.path)}</span>
+                    <span class="demo-url">musamimweb.com/${esc(d.path)}</span>
                 </div>
                 <div class="demo-shot" style="--demo-grad:${d.grad}">
                     <span class="demo-shot-inner">
